@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-base: var(--c-base);
+  --color-panel: var(--c-panel);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-body: var(--c-body);
+  --color-mute: var(--c-mute);
+  --color-green: var(--c-green);
+  --color-greendim: var(--c-green-dim);
+  --color-greendeep: var(--c-green-deep);
+  --color-indigo: var(--c-indigo);
+  --color-glass: var(--c-glass);
+  --color-ongreen: var(--c-on-green);
+}
+
+/* ── Surface: anodized black instrument plate ───────────────── */
+:root {
+  --c-base: #07080b;
+  --c-panel: #0d0f14;
+  --c-raised: #12151c;
+  --c-line: #1e222c;
+  --c-ink: #eaeff7;
+  --c-body: #8a93a6;
+  --c-mute: #79839a;
+  --c-green: #3dff9e;
+  --c-green-dim: #1dbf73;
+  --c-green-deep: #0b2a1c;
+  --c-on-green: #05100a;
+  --c-indigo: #6e7bff;
+  --c-glass: rgba(7, 8, 11, 0.74);
+  --c-shadow: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+/* ── Surface: warm paper plate ─────────────────────────────── */
+[data-theme="light"] {
+  --c-base: #f4f2ed;
+  --c-panel: #eceae3;
+  --c-raised: #ffffff;
+  --c-line: #d6d1c5;
+  --c-ink: #0b0c0f;
+  --c-body: #474d56;
+  --c-mute: #5e6674;
+  --c-green: #077745;
+  --c-green-dim: #055c36;
+  --c-green-deep: #d8f3e5;
+  --c-on-green: #ffffff;
+  --c-indigo: #4653d6;
+  --c-glass: rgba(244, 242, 237, 0.78);
+  --c-shadow: rgba(30, 26, 18, 0.14);
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    border-color: var(--c-line);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--c-base);
+    color: var(--c-body);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    color: var(--c-ink);
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+  }
+  ::selection {
+    background: var(--c-green);
+    color: var(--c-on-green);
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-green);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--c-base);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--c-line);
+    border: 3px solid var(--c-base);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--c-green-dim);
+  }
+}
+
+/* ── Engraved instrument motifs ─────────────────────────────── */
+/* components layer so utilities (text-[9px] etc.) still win */
+@layer components {
+.ruler {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--c-line) 0 1px,
+    transparent 1px 13px
+  );
+}
+.ruler-major {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--c-line) 0 1px,
+    transparent 1px 65px
+  );
+}
+.ruler-v {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--c-line) 0 1px,
+    transparent 1px 13px
+  );
+}
+.mono-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.plate {
+  background-color: var(--c-panel);
+  border: 1px solid var(--c-line);
+}
+.glass {
+  background-color: var(--c-glass);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+.portrait-tone {
+  filter: grayscale(1) contrast(1.12) brightness(0.82);
+}
+.duotone {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c-green) 22%, transparent) 0%,
+    transparent 55%
+  );
+  mix-blend-mode: color;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
